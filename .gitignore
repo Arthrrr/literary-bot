@@ -1,3 +1,22 @@
+# Ignore Api keys and sensitive information
+.env
+
+# User uploaded files
+uploads/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
