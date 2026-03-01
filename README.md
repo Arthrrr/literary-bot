@@ -43,6 +43,7 @@ of the TXT books uploaded by the user.
 4. The bot will give answers based only on the uploaded book content 
 
 ## Project Structure
+'''
 literary-bot/
 ├── backend/
 │   ├── cargar.py
@@ -58,3 +59,4 @@ literary-bot/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+'''
