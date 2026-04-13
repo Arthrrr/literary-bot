@@ -9,10 +9,7 @@ load_dotenv()
 
 WEAVIATE_URL = os.getenv("WEAVIATE_URL")
 
-#conecta a la base en el docker
-client = weaviate.connect_to_local()
-#carga el sentence 
-model =  SentenceTransformer("all-MiniLM-L6-v2")
+
 
 #Funcion para crear los chunks
 def chunk_text(text, chunk_size = 350, overlap = 40):
@@ -42,7 +39,6 @@ def load_documents(filepath):
         text = f.read()
     
     chunks = chunk_text(text)
-
     crear_coleccion()
 
     coleccion = client.collections.get("Libro")
@@ -72,6 +68,8 @@ client.close()
 
 
 load_documents("uploads/Orgullo y Prejuicio Ingles.txt")
-'''
+
 
 client.close()
+'''
+
