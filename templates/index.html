@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lector IA - Análisis RAG</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Analizador de libros </h2>
+                <span class="badge">RAG System</span>
+            </div>
+
+            <div class="upload-section">
+                <label for="file-input" class="upload-dropzone">
+                    <span class="upload-icon">📄</span>
+                    <span class="upload-text">Seleccionar archivo</span>
+                    <span class="upload-hint">.txt, .pdf, .docx</span>
+                </label>
+                <input type="file" id="file-input" accept=".txt,.pdf,.docx" hidden>
+                <p id="upload-status"></p>
+            </div>
+
+            <div class="documents-section">
+                <h3>Textos Cargados</h3>
+                <ul id="doc-list" class="doc-list">
+                    <li class="empty-state" id="empty-state">Ningún texto cargado</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="context-info">
+                    <span class="label">Contexto actual:</span>
+                    <span id="active-doc" class="active-doc">Ninguno</span>
+                </div>
+                <div class="tech-info">Claude Haiku 3 • Weaviate</div>
+            </header>
+
+            <div class="chat-messages" id="messages">
+                <div class="message bot">
+                    <div class="avatar">🤖</div>
+                    <div class="bubble">Hola. Soy Lector IA. Por favor, sube un documento literario en el panel izquierdo para comenzar el análisis. Respondo únicamente basándome en el contexto de tu documento.</div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="chat-input" placeholder="Haz una pregunta sobre el texto cargado...">
+                    <button id="btn-send">Enviar</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
