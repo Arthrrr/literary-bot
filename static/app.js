@@ -1,5 +1,5 @@
-// default port 5000
-const FLASK_API_URL = 'http://127.0.0.1:5000';
+// default port 8090
+const FLASK_API_URL = 'http://127.0.0.1:8090';
 let activeDocument = null;
 
 const fileInput = document.getElementById('file-input');
@@ -25,7 +25,7 @@ fileInput.addEventListener('change', async (e) => {
 
     try {
         
-        const response = await fetch(`${FLASK_API_URL}/upload`, {
+        const response = await fetch(`${FLASK_API_URL}/load`, {
             method: 'POST',
             body: formData
         });
@@ -70,10 +70,9 @@ async function sendMessage() {
     chatInput.value = '';
 
     try {
-        const response = await fetch(`${FLASK_API_URL}/query`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question: text, document: activeDocument })
+        const response = await fetch(`${FLASK_API_URL}/ask?q=${encodeURIComponent(text)}`, {
+            method:'GET'
+        
         });
         
         if (!response.ok) {

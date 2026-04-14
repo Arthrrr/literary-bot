@@ -26,10 +26,14 @@ def index():
 
 @app.route("/load", methods = ["POST"])
 def load():
-    if "file" not in request.file:
+    if "file" not in request.files:
         return jsonify({"error": "No se envío ningún archivo "}), 400
+    
+    file = request.files["file"]
+
     if not file.filename.endswith(".txt"):
         return jsonify({"error": "Solo se aceptan archivos .txt"}), 400
+    
     filepath = f"uploads/{file.filename}"
     file.save(filepath)
 

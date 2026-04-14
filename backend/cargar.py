@@ -24,7 +24,7 @@ def chunk_text(text, chunk_size = 350, overlap = 40):
         start += chunk_size - overlap
     return chunks
 
-def crear_coleccion():
+def crear_coleccion(client):
     #para no crear colecciones repetidas
     if client.collections.exists("Libro"):
         client.collections.delete("Libro")
@@ -34,12 +34,12 @@ def crear_coleccion():
         vectorizer_config = weaviate.classes.config.Configure.Vectorizer.none()
     )
 
-def load_documents(filepath):
+def load_documents(filepath, client, model):
     with open(filepath, "r", encoding="utf-8") as f:
         text = f.read()
     
     chunks = chunk_text(text)
-    crear_coleccion()
+    crear_coleccion(client)
 
     coleccion = client.collections.get("Libro")
     
