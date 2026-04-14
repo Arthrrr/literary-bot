@@ -54,7 +54,7 @@ def ask():
     coleccion = client.collections.get("Libro")
     results = coleccion.query.near_vector(
         near_vector=question_vector, 
-        limit = 5
+        limit = 10
     ) #se ejecuta el algoritmo para buscar los chunks relevantes a la pregunta
 
     context = "\n\n".join([obj.properties["texto"] for obj in results.objects]) #con los chunks que se recuperen, crea el contexto
