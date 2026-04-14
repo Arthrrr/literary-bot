@@ -11,7 +11,7 @@ WEAVIATE_URL = os.getenv("WEAVIATE_URL")
 
 
 
-#Funcion para crear los chunks
+#Function para crear los chunks
 def chunk_text(text, chunk_size = 350, overlap = 40):
     words = text.split()
     chunks = []
@@ -52,6 +52,8 @@ def load_documents(filepath):
         print(f"chunk {i+1}/{len(chunks)} guardado")
     
     print(f"carga completa:  {len(chunks)} chunks guardados" )
+
+    
 
 ###pruebas
 '''
