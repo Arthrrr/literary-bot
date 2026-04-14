@@ -58,7 +58,7 @@ def ask():
     #Prompt para la LLM
     system_prompt = """ Eres un asistente literario encargado de ayudar a las personas a entender mejor los libros que leen.
     Responde UNICAMENTE basandote en el siguiente contexto extraido de los libros cargados.
-    Si la informacion no esta en el contexto, responde EXACTAMENTE: 'No encontré informacion sobre eso en el libro cargado.'
+    Si la information no esta en el contexto, responde EXACTAMENTE: 'No encontré information sobre eso en el libro cargado.'
     No uses conocimiento externo bajo ninguna circunstancia""" 
 
     #Llamar a la LLM
